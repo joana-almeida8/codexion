@@ -6,7 +6,7 @@
 /*   By: jreis-de <jreis-de@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 18:27:17 by jreis-de          #+#    #+#             */
-/*   Updated: 2026/10/30 19:00:41 by jreis-de         ###   ########.fr       */
+/*   Updated: 2026/10/30 19:47:56 by jreis-de         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,11 +38,14 @@ t_input	*parse_input(int ac, char **av);
 int		process_arg(int arg_nbr, char *arg, t_input *input);
 int		validate_arg(int arg_nbr, char *av_arg, t_input *input);
 int		add_to_struct(int arg_nbr, char *av_arg, t_input *input);
+
 void	free_input(t_input *input);
-void	ft_error(char *message);
 int		ft_isdigit(int c);
 int		validate_digits(char *str);
 char	*ft_strdup(char *src);
 long	ft_atol(char *str);
+
+// ERROR HANDLING
+void	ft_error(int code, char *message);
 
 #endif

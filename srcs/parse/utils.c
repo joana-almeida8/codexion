@@ -6,11 +6,39 @@
 /*   By: jreis-de <jreis-de@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 18:26:52 by jreis-de          #+#    #+#             */
-/*   Updated: 2026/10/30 19:00:31 by jreis-de         ###   ########.fr       */
+/*   Updated: 2026/10/30 20:37:33 by jreis-de         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/codexion.h"
+
+void	free_input(t_input *input)
+{
+	if (!input)
+		return ;
+	if (!input->scheduler)
+		free(input->scheduler);
+	free(input);
+}
+
+int	ft_isdigit(int c)
+{
+	return (c >= '0' && c <= '9');
+}
+
+int	validate_digits(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	{
+		if (!ft_isdigit(str[i]))
+			return (1);
+		i++;
+	}
+	return (0);
+}
 
 char	*ft_strdup(char *src)
 {

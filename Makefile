@@ -3,9 +3,9 @@ PARSE = srcs/parse/
 OBJ_DIR = objs
 
 SRCS = srcs/main.c \
+		srcs/errors.c \
 		$(PARSE)parse.c \
 		$(PARSE)utils.c \
-		$(PARSE)utilz.c \
 
 OBJS = $(addprefix $(OBJ_DIR)/, $(notdir $(SRCS:.c=.o)))
 
