@@ -6,7 +6,7 @@
 /*   By: jreis-de <jreis-de@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 18:26:30 by jreis-de          #+#    #+#             */
-/*   Updated: 2026/10/30 18:54:16 by jreis-de         ###   ########.fr       */
+/*   Updated: 2026/10/30 19:00:20 by jreis-de         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,7 @@ t_input	*parse_input(int ac, char **av)
 
 	if (ac != 9)
 		return (ft_error("Error: expected 8 arguments"), NULL);
-	input = init_input_stack();
+	input = malloc(sizeof(t_input));
 	if (!input)
 		return (ft_error("Error: failed to allocate memory (t_input)"),
 			free_input(input), NULL);

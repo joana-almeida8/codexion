@@ -18,22 +18,22 @@ RM = rm -rf
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CC) $(CFLAGS) -o $(NAME) $(OBJS)
+	@$(CC) $(CFLAGS) -o $(NAME) $(OBJS)
 
 $(OBJ_DIR)/%.o: srcs/%.c
 	@mkdir -p $(OBJ_DIR)
-	$(CC) $(CFLAGS) -c $< -o $@
+	@$(CC) $(CFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/%.o: srcs/parse/%.c
 	@mkdir -p $(OBJ_DIR)
-	$(CC) $(CFLAGS) -c $< -o $@
+	@$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	$(RM) $(OBJ_DIR)
-	@echo "Objects removed."
+	@$(RM) $(OBJ_DIR)
+	@echo "All objects removed."
 
 fclean: clean
-	$(RM) $(NAME)
-	@echo "Removed $(NAME)."
+	@$(RM) $(NAME)
+	@echo "Program '$(NAME)' removed."
 
 re: fclean all

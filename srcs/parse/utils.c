@@ -6,29 +6,11 @@
 /*   By: jreis-de <jreis-de@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 18:26:52 by jreis-de          #+#    #+#             */
-/*   Updated: 2026/10/30 18:47:25 by jreis-de         ###   ########.fr       */
+/*   Updated: 2026/10/30 19:00:31 by jreis-de         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/codexion.h"
-
-t_input	*init_input_stack(void)
-{
-	t_input	*input;
-
-	input = malloc(sizeof(t_input));
-	if (!input)
-		return (free_input(input), NULL);
-	input->number_of_coders = 0;
-	input->time_to_burnout = 0;
-	input->time_to_compile = 0;
-	input->time_to_debug = 0;
-	input->time_to_refactor = 0;
-	input->compiles_required = 0;
-	input->dongle_cooldown = 0;
-	input->scheduler = NULL;
-	return (input);
-}
 
 char	*ft_strdup(char *src)
 {

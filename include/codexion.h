@@ -6,7 +6,7 @@
 /*   By: jreis-de <jreis-de@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 18:27:17 by jreis-de          #+#    #+#             */
-/*   Updated: 2026/10/30 18:56:18 by jreis-de         ###   ########.fr       */
+/*   Updated: 2026/10/30 19:00:41 by jreis-de         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@ typedef struct s_input
 
 // PARSE
 t_input	*parse_input(int ac, char **av);
-t_input	*init_input_stack(void);
 int		process_arg(int arg_nbr, char *arg, t_input *input);
 int		validate_arg(int arg_nbr, char *av_arg, t_input *input);
 int		add_to_struct(int arg_nbr, char *av_arg, t_input *input);
