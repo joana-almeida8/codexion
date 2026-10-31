@@ -1,11 +1,14 @@
 NAME = codexion
 PARSE = srcs/parse/
+SIM = srcs/simulation/
 OBJ_DIR = objs
 
 SRCS = srcs/main.c \
 		srcs/errors.c \
 		$(PARSE)parse.c \
-		$(PARSE)utils.c \
+		$(PARSE)parse_utils.c \
+		$(SIM)manager.c \
+		$(SIM)sim_utils.c \
 
 OBJS = $(addprefix $(OBJ_DIR)/, $(notdir $(SRCS:.c=.o)))
 
@@ -25,6 +28,10 @@ $(OBJ_DIR)/%.o: srcs/%.c
 	@$(CC) $(CFLAGS) -c $< -o $@
 
 $(OBJ_DIR)/%.o: srcs/parse/%.c
+	@mkdir -p $(OBJ_DIR)
+	@$(CC) $(CFLAGS) -c $< -o $@
+
+$(OBJ_DIR)/%.o: srcs/simulation/%.c
 	@mkdir -p $(OBJ_DIR)
 	@$(CC) $(CFLAGS) -c $< -o $@
 
