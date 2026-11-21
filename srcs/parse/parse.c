@@ -6,54 +6,55 @@
 /*   By: jreis-de <jreis-de@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 18:26:30 by jreis-de          #+#    #+#             */
-/*   Updated: 2026/10/31 20:51:33 by jreis-de         ###   ########.fr       */
+/*   Updated: 2026/11/11 15:52:03 by jreis-de         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/codexion.h"
 
-int	add_to_struct(int arg_nbr, char *av_arg, t_input *input)
+int	add_to_struct(int arg_nbr, char *av_arg, t_args *input)
 {
 	if (arg_nbr == 1)
-		input->number_of_coders = ft_atol(av_arg);
+		input->number_of_coders = to_nbr(av_arg);
 	else if (arg_nbr == 2)
-		input->time_to_burnout = ft_atol(av_arg);
+		input->time_to_burnout = to_nbr(av_arg);
 	else if (arg_nbr == 3)
-		input->time_to_compile = ft_atol(av_arg);
+		input->time_to_compile = to_nbr(av_arg);
 	else if (arg_nbr == 4)
-		input->time_to_debug = ft_atol(av_arg);
+		input->time_to_debug = to_nbr(av_arg);
 	else if (arg_nbr == 5)
-		input->time_to_refactor = ft_atol(av_arg);
+		input->time_to_refactor = to_nbr(av_arg);
 	else if (arg_nbr == 6)
-		input->compiles_required = ft_atol(av_arg);
+		input->compiles_required = to_nbr(av_arg);
 	else if (arg_nbr == 7)
-		input->dongle_cooldown = ft_atol(av_arg);
+		input->dongle_cooldown = to_nbr(av_arg);
 	else if (arg_nbr == 8)
 	{
-		input->scheduler = ft_strdup(av_arg);
-		if (!input->scheduler)
-			return (ft_error(1, "memory allocation for scheduler"), 1);
+		if (strcmp(av_arg, "fifo"))
+			input->scheduler = FIFO;
+		else if (strcmp(av_arg, "edf"))
+			input->scheduler = EDF;
 	}
 	return (0);
 }
 
-int	validate_arg(int arg_nbr, char *av_arg, t_input *input)
+int	validate_arg(int arg_nbr, char *av_arg, t_args *input)
 {
 	if (arg_nbr == 1 || arg_nbr == 6)
 	{
-		if (!ft_atol(av_arg) || ft_atol(av_arg) <= 1)
+		if (to_nbr(av_arg) <= 1)
 			return (ft_error(1, "invalid number_of_coders value\n"
 					"Expected: 1 < value < INT_MAX"), 1);
 		if (arg_nbr == 6)
 		{
-			if (!ft_atol(av_arg) || ft_atol(av_arg) < input->number_of_coders)
+			if (to_nbr(av_arg) < 0|| to_nbr(av_arg) < input->number_of_coders)
 				return (ft_error(1, "invalid number_of_compiles_required"
 						" value\nExpected: nbr_coders <= value < INT_MAX"), 1);
 		}
 	}
 	else if (arg_nbr < 6 || arg_nbr == 7)
 	{
-		if (!ft_atol(av_arg) || ft_atol(av_arg) <= 0)
+		if (to_nbr(av_arg) <= 0)
 			return (ft_error(1, "invalid time value\n"
 					"Expected: 0 < value < INT_MAX"), 1);
 	}
@@ -66,7 +67,7 @@ int	validate_arg(int arg_nbr, char *av_arg, t_input *input)
 	return (0);
 }
 
-int	process_arg(int arg_nbr, char *arg, t_input *input)
+int	process_arg(int arg_nbr, char *arg, t_args *input)
 {
 	if (arg_nbr < 8 && validate_digits(arg))
 		return (ft_error(1, "only digits are allowed in args 1-7"), 1);
@@ -77,23 +78,18 @@ int	process_arg(int arg_nbr, char *arg, t_input *input)
 	return (0);
 }
 
-t_input	*parse_input(int ac, char **av)
+int	parse_input(int ac, char **av, t_args *input)
 {
-	t_input	*input;
 	int		arg_nbr;
 
 	if (ac != 9)
-		return (ft_error(1, "expected 8 arguments"), NULL);
-	input = malloc(sizeof(t_input));
-	if (!input)
-		return (ft_error(1, "failed to allocate memory (t_input)"),
-			free_input(input), NULL);
+		return (ft_error(1, "expected 8 arguments"), 1);
 	arg_nbr = 1;
 	while (av[arg_nbr])
 	{
 		if (process_arg(arg_nbr, av[arg_nbr], input))
-			return (free_input(input), NULL);
+			return (1);
 		arg_nbr++;
 	}
-	return (input);
+	return (0);
 }
