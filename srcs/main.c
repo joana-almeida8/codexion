@@ -6,7 +6,7 @@
 /*   By: jreis-de <jreis-de@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 18:26:41 by jreis-de          #+#    #+#             */
-/*   Updated: 2026/11/20 14:11:11 by jreis-de         ###   ########.fr       */
+/*   Updated: 2026/12/29 18:44:56 by jreis-de         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,21 +22,17 @@ void	parse_debug(t_args *input)
 	printf("Time to refactor: %d\n", (int)input->time_to_refactor);
 	printf("Compiles required: %d\n", (int)input->compiles_required);
 	printf("Dongle cooldown: %d\n", (int)input->dongle_cooldown);
-	printf("Scheduler: %s\n", (char *)input->scheduler);
+	printf("Scheduler: %u\n", input->scheduler);
 }
-	
+
 int	main(int ac, char **av)
 {
 	t_args	args;
 
 	if (parse_input(ac, av, &args))
 		return (1);
-
-	// parse_debug(&args);
-
+	parse_debug(&args);
 	if (simulation_manager(&args))
 		return (1);
-
-	free(&args);q
 	return (0);
 }

@@ -1,7 +1,9 @@
+codexion
 objs/
-codexion.a
 .DS_Store
 .vscode/
-notas.txt
-image.png
 .devnotes/
+image.png
+LEARNINGS.md
+GUIDE.md
+notas.txt

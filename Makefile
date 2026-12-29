@@ -8,8 +8,9 @@ SRCS = srcs/main.c \
 		$(PARSE)parse.c \
 		$(PARSE)parse_utils.c \
 		$(SIM)manager.c \
-		$(SIM)sim_init.c \
+		$(SIM)init.c \
 		$(SIM)free.c \
+		$(SIM)threads.c \
 
 OBJS = $(addprefix $(OBJ_DIR)/, $(notdir $(SRCS:.c=.o)))
 

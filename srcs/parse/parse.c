@@ -6,7 +6,7 @@
 /*   By: jreis-de <jreis-de@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 18:26:30 by jreis-de          #+#    #+#             */
-/*   Updated: 2026/11/11 15:52:03 by jreis-de         ###   ########.fr       */
+/*   Updated: 2026/12/29 18:43:46 by jreis-de         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,26 +31,20 @@ int	add_to_struct(int arg_nbr, char *av_arg, t_args *input)
 	else if (arg_nbr == 8)
 	{
 		if (strcmp(av_arg, "fifo"))
-			input->scheduler = FIFO;
-		else if (strcmp(av_arg, "edf"))
 			input->scheduler = EDF;
+		else if (strcmp(av_arg, "edf"))
+			input->scheduler = FIFO;
 	}
 	return (0);
 }
 
-int	validate_arg(int arg_nbr, char *av_arg, t_args *input)
+int	validate_arg(int arg_nbr, char *av_arg)
 {
 	if (arg_nbr == 1 || arg_nbr == 6)
 	{
-		if (to_nbr(av_arg) <= 1)
+		if (to_nbr(av_arg) < 1)
 			return (ft_error(1, "invalid number_of_coders value\n"
-					"Expected: 1 < value < INT_MAX"), 1);
-		if (arg_nbr == 6)
-		{
-			if (to_nbr(av_arg) < 0|| to_nbr(av_arg) < input->number_of_coders)
-				return (ft_error(1, "invalid number_of_compiles_required"
-						" value\nExpected: nbr_coders <= value < INT_MAX"), 1);
-		}
+					"Expected: 1 <= value < INT_MAX"), 1);
 	}
 	else if (arg_nbr < 6 || arg_nbr == 7)
 	{
@@ -71,7 +65,7 @@ int	process_arg(int arg_nbr, char *arg, t_args *input)
 {
 	if (arg_nbr < 8 && validate_digits(arg))
 		return (ft_error(1, "only digits are allowed in args 1-7"), 1);
-	if (validate_arg(arg_nbr, arg, input))
+	if (validate_arg(arg_nbr, arg))
 		return (1);
 	if (add_to_struct(arg_nbr, arg, input))
 		return (1);

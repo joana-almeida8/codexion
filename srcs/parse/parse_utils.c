@@ -6,7 +6,7 @@
 /*   By: jreis-de <jreis-de@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 18:26:52 by jreis-de          #+#    #+#             */
-/*   Updated: 2026/11/03 15:33:21 by jreis-de         ###   ########.fr       */
+/*   Updated: 2026/12/29 12:19:48 by jreis-de         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,9 @@ long	to_nbr(char *str)
 	while (str[i] && ft_isdigit(str[i]) == 1)
 	{
 		res = (res * 10) + str[i] - '0';
+		if (res > INT_MAX)
+			return (-1);
 		i++;
 	}
-	if (res > INT_MAX)
-		return (-1);
 	return (res);
 }
